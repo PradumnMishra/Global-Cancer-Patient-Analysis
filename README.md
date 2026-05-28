@@ -56,11 +56,11 @@ from scipy.stats import linregress
 **Objective:** Understand the distribution of core demographic and clinical variables.
 
 **Methods:**
-- **KDE Plot + Histogram** — Used to visualize the age distribution of patients. KDE reveals the probability density, while the histogram shows raw frequency across 30 bins.
-- **Bar Plot with Annotations** — Used for gender distribution; counts for each gender are overlaid directly on bars for readability.
-- **Pie Chart** — Used to display the country/region distribution, making proportional comparisons intuitive across 10 countries.
-- **Bar Plot** — Used for cancer type and cancer stage distributions to compare case volumes across categories.
-- **KDE Plot + Histogram** — Applied again to `Treatment_Cost_USD` to assess whether cost is normally distributed or skewed.
+- **KDE Plot + Histogram** : Used to visualize the age distribution of patients. KDE reveals the probability density, while the histogram shows raw frequency across 30 bins.
+- **Bar Plot with Annotations** : Used for gender distribution; counts for each gender are overlaid directly on bars for readability.
+- **Pie Chart** : Used to display the country/region distribution, making proportional comparisons intuitive across 10 countries.
+- **Bar Plot** : Used for cancer type and cancer stage distributions to compare case volumes across categories.
+- **KDE Plot + Histogram** : Applied again to `Treatment_Cost_USD` to assess whether cost is normally distributed or skewed.
 
 **Key Statistics (from `.describe()`):**
 
@@ -106,14 +106,14 @@ Across all 8 cancer types, early-stage (Stage 0 + Stage I) detection rates fall 
 
 | Cancer Type | Early-Stage Detection Rate |
 |-------------|---------------------------|
-| Liver | ~40.61% (highest) |
-| Skin | ~40% |
-| Cervical | ~39–40% |
-| Breast | ~39% |
-| Prostate | ~39% |
-| Colon | ~39% |
-| Leukemia | ~38–39% |
-| Lung | ~38.43% (lowest) |
+| Liver | 40.61% (highest) |
+| Skin | 40% |
+| Cervical | 39–40% |
+| Breast | 39% |
+| Prostate | 39% |
+| Colon | 39% |
+| Leukemia | 38–39% |
+| Lung | 38.43% (lowest) |
 
 **Inference:** The near-uniform rates across types suggest systemic gaps in early detection rather than cancer-specific screening failures. Lung cancer's lower rate aligns with its characteristically late symptom onset. Improving screening infrastructure and public awareness could push early detection above 50% which directly improves survival outcomes.
 
@@ -126,8 +126,8 @@ Across all 8 cancer types, early-stage (Stage 0 + Stage I) detection rates fall 
 **Features Examined:** Age, Genetic Risk, Air Pollution, Alcohol Use, Smoking, Obesity Level
 
 **Methods:**
-- **Pearson Correlation** — Measures linear correlation; sensitive to the magnitude of values.
-- **Spearman Correlation** — Measures rank-order (monotonic) correlation; robust to outliers and non-linear relationships.
+- **Pearson Correlation** :Measures linear correlation and is sensitive to the magnitude of values.
+- **Spearman Correlation** :Measures rank-order (monotonic) correlation which is robust to outliers and non-linear relationships.
 
 Both methods were applied and their results concatenated into a unified correlation table using `pd.concat` for side-by-side comparison. This dual approach ensures findings are not an artifact of linearity assumptions.
 
@@ -135,17 +135,17 @@ Both methods were applied and their results concatenated into a unified correlat
 
 ## 💡 Key Insights
 
-1. **Age is broadly distributed** (mean ~54 years), indicating cancer affects all adult age groups, with no extreme skew toward elderly patients alone.
+1. **Age is broadly distributed** (mean 54 years), indicating cancer affects all adult age groups, with no extreme skew toward elderly patients alone.
 
-2. **Gender distribution is near-equal** — Male (~33.6%), Female (~33.4%), Other (~33.0%) — suggesting the dataset is well-balanced across gender groups.
+2. **Gender distribution is near-equal** :Male (33.6%), Female (33.4%), Other (33.0%) this is suggesting that the dataset is well-balanced across gender groups.
 
-3. **Treatment costs are uniformly distributed** from ~$5,000 to ~$100,000, with a mean of ~$52,467, reflecting wide variability in treatment approaches and healthcare systems across countries.
+3. **Treatment costs are uniformly distributed** from $5,000 to $100,000, with a mean of $52,467, reflecting wide variability in treatment approaches and healthcare systems across countries.
 
-4. **Survival years are evenly spread** (0–10 years, mean ~5), indicating the dataset captures both short-term and long-term patient outcomes.
+4. **Survival years are evenly spread** (0-10 years, mean 5), indicating the dataset captures both short-term and long-term patient outcomes.
 
-5. **Risk factors show positive correlation with severity** — each of the five risk factors (genetic risk, air pollution, alcohol use, smoking, obesity) demonstrates a positive slope in linear regression, meaning higher exposure levels are associated with higher severity scores.
+5. **Risk factors show positive correlation with severity** shows each of the five risk factors (genetic risk, air pollution, alcohol use, smoking, obesity) demonstrates a positive slope in linear regression, meaning higher exposure levels are associated with higher severity scores.
 
-6. **Early-stage detection is consistently low (~38–41%)** across all cancer types — the most actionable finding in the dataset. Systemic improvements to early screening could have the highest impact on survival outcomes.
+6. **Early-stage detection is consistently low (38-41%)** across all cancer types and the most actionable finding in the dataset. Systemic improvements to early screening could have the highest impact on survival outcomes.
 
 7. **Country distribution is relatively even** across 10 countries, making this a globally representative dataset.
 
